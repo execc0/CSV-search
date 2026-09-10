@@ -1,0 +1,117 @@
+package org.example.csv;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class CsvParser {
+
+    private final int searchColumnIndex;
+    private final BufferedReader bufferedReader;
+    private int currentLineNum = 0;
+    private String currentValue;
+
+
+    public CsvParser(Path pathToFile, int searchColumnIndex) throws IOException {
+        this.searchColumnIndex = searchColumnIndex;
+        this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
+    }
+
+    public int nextValue() throws IOException {
+
+        String line;
+        while ((line = bufferedReader.readLine()) != null) {
+            currentLineNum++;
+            if (line.isBlank()) continue;
+            if (!isLineWellFormed(line)) {
+                throw new RuntimeException("Error: an odd amount of quotation marks on line " + getCurrentLineNum());
+            }
+
+            String id = parseColumn(line, 1);
+
+            if(currentLineNum == 1 && !isInt(id)) {
+                continue;
+            }
+            if (!isInt(id)) {
+                throw new RuntimeException("Id is not a number on line " + getCurrentLineNum());
+            }
+
+            this.currentValue = parseColumn(line, searchColumnIndex);
+            currentLineNum++;
+            return 1;
+        }
+        return -1;
+
+    }
+
+    public String getCurrentValue() {
+        return this.currentValue;
+    }
+
+    public int getCurrentLineNum() {
+        return currentLineNum;
+    }
+
+    private String parseColumn(String line, int columnToParse) {
+
+        int currentColumn = 0;
+        int nextCommaIndex = line.indexOf(',');
+        int previousCommaIndex = -1;
+
+        while (currentColumn < columnToParse) {
+            if (nextCommaIndex < 0) break;
+
+            while (nextCommaIndex >0 && isQuoted(line, nextCommaIndex)) {
+                nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
+            }
+            if (nextCommaIndex < 0) break;
+
+            currentColumn++;
+
+            if (currentColumn == columnToParse -1) {
+                previousCommaIndex = nextCommaIndex;
+            }
+            if (currentColumn == columnToParse) break;
+
+            nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
+        }
+
+        int endIndex = (nextCommaIndex < 0) ? line.length() : nextCommaIndex;
+        return line.substring(previousCommaIndex + 1, endIndex);
+
+
+    }
+
+    private boolean isLineWellFormed(String line) {
+        int quoteCount = 0;
+        for (int i = 0; i < line.length(); i++) {
+            if (line.charAt(i) == '"') {
+                quoteCount++;
+            }
+        }
+        return quoteCount % 2 == 0;
+    }
+
+    private boolean isQuoted(String line, int commaIndex) {
+        int quoteCount = 0;
+        for (int i = 0; i < commaIndex; i++) {
+            if (line.charAt(i) == '"') {
+                quoteCount++;
+            }
+        }
+        return quoteCount % 2 != 0;
+    }
+
+
+    private boolean isInt(String line) {
+
+        for (int i = 0; i < line.length(); i++) {
+            if (line.charAt(i) < '0' || line.charAt(i) > '9') return false;
+        }
+        return true;
+
+    }
+
+}
