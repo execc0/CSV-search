@@ -8,10 +8,10 @@ public class IntArray {
     private int [] data;
     private int size = 0;
 
-    public IntArray(int initialSize) {
+    public IntArray(int initialCapacity) {
 
-        if (initialSize < 1) throw new RuntimeException("The capacity of an array must be a positive number");
-        this.data = new int[initialSize];
+        if (initialCapacity < 1) throw new RuntimeException("The capacity of an array must be a positive number");
+        this.data = new int[initialCapacity];
 
     }
 
@@ -34,6 +34,9 @@ public class IntArray {
         return this.data[index];
     }
 
+    public int size() {
+        return this.size;
+    }
 
     private void checkSize(int newSize) {
         if (newSize > data.length) {

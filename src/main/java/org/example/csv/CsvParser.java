@@ -39,7 +39,6 @@ public class CsvParser {
             }
 
             this.currentValue = parseColumn(line, searchColumnIndex);
-            currentLineNum++;
             return 1;
         }
         return -1;
@@ -63,7 +62,7 @@ public class CsvParser {
         while (currentColumn < columnToParse) {
             if (nextCommaIndex < 0) break;
 
-            while (nextCommaIndex >0 && isQuoted(line, nextCommaIndex)) {
+            while (nextCommaIndex >=0 && isQuoted(line, nextCommaIndex)) {
                 nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
             }
             if (nextCommaIndex < 0) break;
