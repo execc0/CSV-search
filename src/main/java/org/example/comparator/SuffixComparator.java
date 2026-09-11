@@ -9,9 +9,9 @@ public class SuffixComparator implements Comparator {
     private final SuffixDataIndex suffixDataIndex;
 
 
-    public SuffixComparator(ArraySearch arraySearch, SuffixDataIndex suffixDataIndex1) {
+    public SuffixComparator(ArraySearch arraySearch, SuffixDataIndex suffixDataIndex) {
         this.arraySearch = arraySearch;
-        this.suffixDataIndex = suffixDataIndex1;
+        this.suffixDataIndex = suffixDataIndex;
     }
 
     public int compare(int suffixOffset1, int suffixOffset2) {

@@ -9,7 +9,13 @@ import java.nio.charset.StandardCharsets;
 
 public class ColumnIndexBuilder {
 
-    public ColumnDataIndex build(CsvParser parser) throws IOException {
+    private final CsvParser parser;
+
+    public ColumnIndexBuilder(CsvParser parser) {
+        this.parser = parser;
+    }
+
+    public ColumnDataIndex build() throws IOException {
 
         IntArray lineIDs = new IntArray();
         IntArray lineOffsets = new IntArray();
