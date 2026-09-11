@@ -1,23 +1,26 @@
 package org.example.comparator;
 
 import org.example.data.model.SuffixDataIndex;
-import org.example.search.ArraySearch;
+import org.example.search.ArraySearcher;
+import org.example.search.SuffixSearcher;
 
 public class SuffixComparator implements Comparator {
 
-    private final ArraySearch arraySearch;
+    private final SuffixSearcher suffixSearcher;
+    private final ArraySearcher arraySearch;
     private final SuffixDataIndex suffixDataIndex;
 
 
-    public SuffixComparator(ArraySearch arraySearch, SuffixDataIndex suffixDataIndex) {
+    public SuffixComparator(SuffixSearcher suffixSearcher, ArraySearcher arraySearch, SuffixDataIndex suffixDataIndex) {
+        this.suffixSearcher = suffixSearcher;
         this.arraySearch = arraySearch;
         this.suffixDataIndex = suffixDataIndex;
     }
 
     public int compare(int suffixOffset1, int suffixOffset2) {
 
-        int suffixEnd1 = findSuffixEnd(suffixOffset1);
-        int suffixEnd2 = findSuffixEnd(suffixOffset2);
+        int suffixEnd1 = suffixSearcher.findSuffixEnd(suffixOffset1);
+        int suffixEnd2 = suffixSearcher.findSuffixEnd(suffixOffset2);
 
         int i = suffixOffset1;
         int j = suffixOffset2;
@@ -40,44 +43,5 @@ public class SuffixComparator implements Comparator {
 
     }
 
-    public int comparePrefix(byte[] target, int suffixOffset) {
-
-        int suffixEnd1 = findSuffixEnd(suffixOffset);
-        int targetEnd = target.length;
-
-        int i = suffixOffset;
-        int j = 0;
-
-        while (i < suffixEnd1 && j < targetEnd) {
-
-            int byte1 = Byte.toUnsignedInt(suffixDataIndex.getTextByte(i));
-            int byte2 = Byte.toUnsignedInt(target[j]);
-
-            int compareResult = Integer.compare(byte2, byte1);
-
-            if (compareResult != 0) {
-                return compareResult;
-            }
-            i++;
-            j++;
-
-        }
-
-        if (j == targetEnd) {
-            return 0;
-        }
-        return 1;
-
-    }
-
-    private int findSuffixEnd(int suffixOffset) {
-        int upperBound = arraySearch.upperBound(suffixDataIndex.getLineOffsets(), suffixOffset);
-
-        if (upperBound == suffixDataIndex.getLinesCount()) {
-            return suffixDataIndex.getTextSize();
-        }
-        return suffixDataIndex.getLineOffset(upperBound);
-
-    }
 
 }

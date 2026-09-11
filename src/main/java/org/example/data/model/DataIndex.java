@@ -18,12 +18,16 @@ public class DataIndex {
         return textStorage.length;
     }
 
-    public int getOffset(int entryIndex) {
+    public int getLineOffset(int entryIndex) {
         return lineOffsets[entryIndex];
     }
 
     public int[] getLineOffsets() {
         return lineOffsets;
+    }
+
+    public int getLinesCount() {
+        return lineOffsets.length;
     }
 
     public byte getByte(int index) {

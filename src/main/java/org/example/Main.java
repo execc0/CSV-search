@@ -8,13 +8,12 @@ import org.example.data.ColumnDataBuilder;
 import org.example.data.SuffixDataBuilder;
 import org.example.data.model.SearchDataIndex;
 import org.example.data.model.SuffixDataIndex;
-import org.example.search.ArraySearch;
+import org.example.search.ArraySearcher;
 import org.example.sorter.HeapSorter;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -44,7 +43,6 @@ public class Main {
             System.out.println(suffixOffsets[i]);
         }
 
-        heapSorter.sort(suffixData.getSuffixOffsets(), new SuffixComparator(new ArraySearch(), suffixData));
 
         suffixOffsets = suffixData.getSuffixOffsets();
         for (int i = 0; i < suffixData.getSuffixOffsets().length; i++) {

@@ -31,11 +31,15 @@ public class SuffixDataIndex {
     }
 
     public int getLineOffset(int index) {
-        return columnData.getOffset(index);
+        return columnData.getLineOffset(index);
     }
 
     public int[] getSuffixOffsets() {
         return suffixOffsets;
+    }
+
+    public int getSuffixOffset(int index) {
+        return this.suffixOffsets[index];
     }
 
 

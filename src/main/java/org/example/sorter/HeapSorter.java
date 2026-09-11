@@ -2,7 +2,7 @@ package org.example.sorter;
 
 import org.example.comparator.Comparator;
 
-public class HeapSorter {
+public class HeapSorter implements Sorter {
 
     public void sort(int[] array, Comparator comparator) {
 
