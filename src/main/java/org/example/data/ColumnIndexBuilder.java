@@ -9,7 +9,7 @@ public class ColumnIndexBuilder {
     public ColumnDataIndex build(CsvParser parser) throws IOException {
         ColumnDataIndex index = new ColumnDataIndex();
         while (parser.nextValue() != -1) {
-            index.addEntry(parser.getCurrentValue(), parser.getCurrentLineNum());
+            index.addEntry(parser.getCurrentValue(), parser.getCurrentLineId());
         }
         return index;
     }

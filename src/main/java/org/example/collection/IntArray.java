@@ -38,6 +38,12 @@ public class IntArray {
         return this.size;
     }
 
+    public int[] toArray() {
+        int[] newArray = new int[size];
+        System.arraycopy(data, 0, newArray, 0, size);
+        return newArray;
+    }
+
     private void checkSize(int newSize) {
         if (newSize > data.length) {
             expand();

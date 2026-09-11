@@ -8,26 +8,30 @@ import java.nio.charset.StandardCharsets;
 public class ColumnDataIndex {
 
     private final ByteArray textStorage = new ByteArray();
-    private final IntArray lineNumbers = new IntArray();
+    private final IntArray lineIds = new IntArray();
     private final IntArray lineOffsets = new IntArray();
 
 
-    public void addEntry(String columnValue, int lineNumber) {
+    public void addEntry(String columnValue, int lineId) {
         byte[] bytes = columnValue.getBytes(StandardCharsets.UTF_8);
         int offset = textStorage.size();
         for (byte b : bytes) {
             textStorage.add(b);
         }
         lineOffsets.add(offset);
-        lineNumbers.add(lineNumber);
+        lineIds.add(lineId);
     }
 
     public int size() {
-        return lineNumbers.size();
+        return lineIds.size();
     }
 
     public int getLineNumber(int entryIndex) {
-        return lineNumbers.get(entryIndex);
+        return lineIds.get(entryIndex);
+    }
+
+    public int getTextSize() {
+        return textStorage.size();
     }
 
     public int getOffset(int entryIndex) {

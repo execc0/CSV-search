@@ -8,14 +8,16 @@ import java.nio.file.Path;
 
 public class CsvParser {
 
-    private final int searchColumnIndex;
+    private final int searchColumnNumber;
     private final BufferedReader bufferedReader;
     private int currentLineNum = 0;
+    private int currentLineId = 0;
+    private int columnCount;
     private String currentValue;
 
 
-    public CsvParser(Path pathToFile, int searchColumnIndex) throws IOException {
-        this.searchColumnIndex = searchColumnIndex;
+    public CsvParser(Path pathToFile, int searchColumnNumber) throws IOException {
+        this.searchColumnNumber = searchColumnNumber;
         this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
     }
 
@@ -38,7 +40,8 @@ public class CsvParser {
                 throw new RuntimeException("Id is not a number on line " + getCurrentLineNum());
             }
 
-            this.currentValue = parseColumn(line, searchColumnIndex);
+            this.currentLineId = Integer.parseInt(id);
+            this.currentValue = parseColumn(line, searchColumnNumber);
             return 1;
         }
         return -1;
@@ -51,6 +54,14 @@ public class CsvParser {
 
     public int getCurrentLineNum() {
         return currentLineNum;
+    }
+
+    public int getCurrentLineId() {
+        return currentLineId;
+    }
+
+    public int getColumnCount() {
+        return columnCount;
     }
 
     private String parseColumn(String line, int columnToParse) {
@@ -81,6 +92,27 @@ public class CsvParser {
         return line.substring(previousCommaIndex + 1, endIndex);
 
 
+    }
+
+    private int countColumns(String line) {
+
+        int columnCount = 0;
+
+        if (!line.isBlank()) {
+            columnCount++;
+        }
+
+        int nextCommaIndex = line.indexOf(',');
+
+        while (nextCommaIndex >= 0) {
+            while (isQuoted(line, nextCommaIndex)) {
+                nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
+            }
+            nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
+            columnCount++;
+        }
+
+        return columnCount;
     }
 
     private boolean isLineWellFormed(String line) {
