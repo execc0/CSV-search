@@ -35,6 +35,8 @@ public class SearchDataBuilder {
 
             }
 
+        } catch (IOException e) {
+            throw new RuntimeException("An exception has occurred while reading a text queries file: " + e.getMessage());
         } finally {
             bufferedReader.close();
         }

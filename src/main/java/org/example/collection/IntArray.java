@@ -10,7 +10,7 @@ public class IntArray {
 
     public IntArray(int initialCapacity) {
 
-        if (initialCapacity < 1) throw new RuntimeException("The capacity of an array must be a positive number");
+        if (initialCapacity < 0) throw new RuntimeException("The capacity of an array must be a positive number");
         this.data = new int[initialCapacity];
 
     }

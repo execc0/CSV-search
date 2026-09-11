@@ -1,13 +1,4 @@
-Airport
-Madang Airport
-A
+Alpha
 a
-air
-INTL
-"
-,
-Ålesund
-quotes
-airport, name
-Z
-z
+Beta
+zzz

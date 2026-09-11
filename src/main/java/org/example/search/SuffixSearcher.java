@@ -16,9 +16,7 @@ public class SuffixSearcher {
     public int[] searchMatchingSuffixOffsetIndexes(byte[] target) {
 
         int lowerBound = lowerSuffixBound(target);
-        System.out.println("lower: " + lowerBound);
         int upperBound = upperSuffixBound(target);
-        System.out.println("upper: " + upperBound);
         IntArray offsetIndexes = new IntArray();
         for (int i = lowerBound; i < upperBound; i++) {
             offsetIndexes.add(i);

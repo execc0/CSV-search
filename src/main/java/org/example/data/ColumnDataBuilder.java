@@ -33,6 +33,8 @@ public class ColumnDataBuilder {
                 lineOffsets.add(offset);
                 lineIDs.add(lineID);
             }
+        } catch (IOException e) {
+            throw new RuntimeException("An exception has occurred while reading a CSV file: " + e.getMessage());
         } finally {
             parser.close();
         }

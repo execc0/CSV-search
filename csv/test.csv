@@ -1,12 +1,2 @@
-1,"Goroka Airport","Goroka","Papua New Guinea",GKA
-2,"Madang Airport","Madang","Papua New Guinea",MAG
-3,"Athens Intl, Airport","Athens","Greece",ATH
-4,"Baton Rouge Metro","Baton Rouge","USA",BTR
-5,"boston municipal","Boston","USA",BBX
-6,"Îles-de-la-Madeleine Airport","Quebec","Canada",YGR
-7,"Îles Airport","Quebec","Canada",XYG
-8,"Zermatt Heliport","Zermatt","Switzerland",ZHP
-9,"antwerp airport","Antwerp","Belgium",ANR
-10,"Name with ""quotes"" inside","X","Y",QQQ
-11,"Trailing comma, name","T","T",TCM
-12,Daniel K. Inouye Intl,"Honolulu","USA",HNL
+1,"Goroka Airport","","GKA"
+2,"Madang Airport","Madang","MAG"

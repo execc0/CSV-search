@@ -3,7 +3,6 @@ package org.example.service;
 import org.example.comparator.EntriesComparator;
 import org.example.data.model.SearchDataIndex;
 import org.example.data.model.SuffixDataIndex;
-import org.example.search.ArraySearcher;
 import org.example.search.SuffixSearcher;
 import org.example.sorter.HeapSorter;
 
@@ -14,16 +13,14 @@ public class SearchProcessor {
     private final SuffixSearcher suffixSearcher;
     private final HeapSorter heapSorter;
     private final SuffixDataIndex suffixData;
-    private final ArraySearcher arraySearcher;
 
-    public SearchProcessor(SuffixSearcher suffixSearcher, HeapSorter heapSorter, SuffixDataIndex suffixData, ArraySearcher arraySearcher) {
+    public SearchProcessor(SuffixSearcher suffixSearcher, HeapSorter heapSorter, SuffixDataIndex suffixData) {
         this.suffixSearcher = suffixSearcher;
         this.heapSorter = heapSorter;
         this.suffixData = suffixData;
-        this.arraySearcher = arraySearcher;
     }
 
-    public int[][] search(SearchDataIndex searchData) {
+    public int[][] search(SearchDataIndex searchData, long[] times) {
 
         byte[] searchBytes = searchData.getAllBytes();
         int[][] resultIdsArray = new int[searchData.getLinesCount()][];
@@ -38,25 +35,25 @@ public class SearchProcessor {
                 end = searchData.getTextSize();
             }
 
-            byte[] word = Arrays.copyOfRange(searchBytes, start, end);
+            byte[] query = Arrays.copyOfRange(searchBytes, start, end);
 
-            System.out.println(new String(word));
-            int[] temp = suffixSearcher.searchMatchingSuffixOffsetIndexes(word);
-
-            System.out.println(Arrays.toString(temp));
-
-            int[] entryIndexes = suffixSearcher.searchEntryIndexes(temp);
-            entryIndexes = deduplicate(entryIndexes);
-            System.out.println("Entry indexes: " + Arrays.toString(entryIndexes));
-            heapSorter.sort(entryIndexes, new EntriesComparator(suffixSearcher, suffixData));
-            System.out.println("Entry indexes sorted: " + Arrays.toString(entryIndexes));
-            resultIdsArray[i] = searchForEntryIDs(entryIndexes);
-            System.out.println(Arrays.toString(resultIdsArray[i]));
+            long searchStart = System.nanoTime();
+            resultIdsArray[i] = searchOne(query);
+            long searchEnd = System.nanoTime();
+            times[i] = (searchEnd - searchStart) / 1_000_000;
 
         }
 
         return resultIdsArray;
 
+    }
+
+    private int[] searchOne(byte[] query) {
+        int[] suffixOffsets = suffixSearcher.searchMatchingSuffixOffsetIndexes(query);
+        int[] entryIndexes  = suffixSearcher.searchEntryIndexes(suffixOffsets);
+        entryIndexes = deduplicate(entryIndexes);
+        heapSorter.sort(entryIndexes, new EntriesComparator(suffixSearcher, suffixData));
+        return searchForEntryIDs(entryIndexes);
     }
 
     private int[] searchForEntryIDs(int[] entryIndexes) {

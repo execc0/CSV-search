@@ -28,7 +28,7 @@ public class CsvParser {
             currentLineNum++;
             if (line.isBlank()) continue;
             if (!isLineWellFormed(line)) {
-                throw new RuntimeException("Error: an odd amount of quotation marks on line " + getCurrentLineNum());
+                throw new RuntimeException("Error: an odd amount of quotation marks on line: " + getCurrentLineNum());
             }
 
             String id = parseColumn(line, 1);
@@ -37,7 +37,7 @@ public class CsvParser {
                 continue;
             }
             if (!isInt(id)) {
-                throw new RuntimeException("Id is not a number on line " + getCurrentLineNum());
+                throw new RuntimeException("Id is not a number on line: " + getCurrentLineNum());
             }
 
             this.currentLineId = Integer.parseInt(id);
@@ -70,6 +70,8 @@ public class CsvParser {
     }
 
     private String stripQuotes(String str) {
+
+        if (str.length() < 2) return str;
 
         if (str.charAt(0) == '"' && str.charAt(str.length()-1) == '"') {
             return str.substring(1, str.length()-1);
@@ -106,6 +108,9 @@ public class CsvParser {
         }
 
         int endIndex = (nextCommaIndex < 0) ? line.length() : nextCommaIndex;
+        if (currentColumn < columnToParse - 1) {
+            return "";
+        }
         return line.substring(previousCommaIndex + 1, endIndex);
 
 
