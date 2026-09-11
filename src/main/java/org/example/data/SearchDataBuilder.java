@@ -26,7 +26,6 @@ public class SearchDataBuilder {
 
         try {
             while ((line = bufferedReader.readLine()) != null) {
-
                 byte[] bytes = line.getBytes(StandardCharsets.UTF_8);
                 int offset = textStorage.size();
                 for (byte b: bytes) {

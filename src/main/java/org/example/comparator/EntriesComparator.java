@@ -15,11 +15,11 @@ public class EntriesComparator implements Comparator {
 
     public int compare(int entryIndex1, int entryIndex2) {
 
-        int entryEnd1 = suffixSearcher.findSuffixEnd(entryIndex1);
-        int entryEnd2 = suffixSearcher.findSuffixEnd(entryIndex2);
+        int i = suffixData.getLineOffset(entryIndex1);
+        int j = suffixData.getLineOffset(entryIndex2);
 
-        int i = entryIndex1;
-        int j = entryIndex2;
+        int entryEnd1 = suffixSearcher.findSuffixEnd(i);
+        int entryEnd2 = suffixSearcher.findSuffixEnd(j);
 
         while (i < entryEnd1 && j < entryEnd2) {
 
@@ -36,7 +36,10 @@ public class EntriesComparator implements Comparator {
 
         }
 
-        return Integer.compare(entryEnd1 - entryIndex1, entryEnd2 - entryIndex2);
+        int lengthCompare = Integer.compare(entryEnd1 - i, entryEnd2 - j);  // короткое раньше
+        if (lengthCompare != 0) return lengthCompare;
+        return Integer.compare(suffixData.getLineId(entryIndex1),
+                suffixData.getLineId(entryIndex2));
 
     }
 }

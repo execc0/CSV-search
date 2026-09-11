@@ -41,7 +41,8 @@ public class CsvParser {
             }
 
             this.currentLineId = Integer.parseInt(id);
-            this.currentValue = parseColumn(line, searchColumnNumber);
+            String value = parseColumn(line, searchColumnNumber);
+            this.currentValue = stripQuotes(value);
             return 1;
         }
         return -1;
@@ -68,6 +69,18 @@ public class CsvParser {
         bufferedReader.close();
     }
 
+    private String stripQuotes(String str) {
+
+        if (str.charAt(0) == '"' && str.charAt(str.length()-1) == '"') {
+            return str.substring(1, str.length()-1);
+        } else if (str.charAt(0) == '"') {
+            return str.substring(1);
+        } else if (str.charAt(str.length()-1) == '"') {
+            return str.substring(0, str.length()-1);
+        }
+
+        return str;
+    }
     private String parseColumn(String line, int columnToParse) {
 
         int currentColumn = 0;

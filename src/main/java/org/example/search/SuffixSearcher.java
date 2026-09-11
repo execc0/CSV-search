@@ -13,10 +13,12 @@ public class SuffixSearcher {
         this.suffixDataIndex = suffixDataIndex;
     }
 
-    public int[] searchSuffixOffsetIndexes(byte[] target) {
+    public int[] searchMatchingSuffixOffsetIndexes(byte[] target) {
 
-        int lowerBound = lowerBound(target);
-        int upperBound = upperBound(target);
+        int lowerBound = lowerSuffixBound(target);
+        System.out.println("lower: " + lowerBound);
+        int upperBound = upperSuffixBound(target);
+        System.out.println("upper: " + upperBound);
         IntArray offsetIndexes = new IntArray();
         for (int i = lowerBound; i < upperBound; i++) {
             offsetIndexes.add(i);
@@ -49,16 +51,17 @@ public class SuffixSearcher {
 
     }
 
-    private int lowerBound(byte[] target) {
+    private int lowerSuffixBound(byte[] target) {
         int left = 0;
-        int right = suffixDataIndex.getLinesCount();
+        int right = suffixDataIndex.getSuffixOffsets().length;
 
         while (left < right) {
             int mid = left+(right-left)/2;
-            if (comparePrefix(target, suffixDataIndex.getLineOffset(mid)) > 0) {
+            int cmp = comparePrefix(target, suffixDataIndex.getSuffixOffset(mid));
+            if (cmp > 0) {
                 left = mid + 1;
             }
-            if (comparePrefix(target, suffixDataIndex.getLineOffset(mid)) <= 0) {
+            if (cmp <= 0) {
                 right = mid;
             }
 
@@ -67,16 +70,17 @@ public class SuffixSearcher {
         return left;
     }
 
-    private int upperBound(byte[] target) {
+    private int upperSuffixBound(byte[] target) {
         int left = 0;
-        int right = suffixDataIndex.getLinesCount();
+        int right = suffixDataIndex.getSuffixOffsets().length;
 
         while (left < right) {
             int mid = left+(right-left)/2;
-            if (comparePrefix(target, suffixDataIndex.getLineOffset(mid)) >= 0) {
+            int cmp = comparePrefix(target, suffixDataIndex.getSuffixOffset(mid));
+            if (cmp >= 0) {
                 left = mid + 1;
             }
-            if (comparePrefix(target, suffixDataIndex.getLineOffset(mid)) <0) {
+            if (cmp <0) {
                 right = mid;
             }
         }

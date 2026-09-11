@@ -26,10 +26,10 @@ public class HeapSorter implements Sorter {
             int right = 2 * root + 2;
             int largest = root;
 
-            if (left < heapSize && comparator.compare(array[left], array[right]) > 0) {
+            if (left < heapSize && comparator.compare(array[left], array[largest]) > 0) {
                 largest = left;
             }
-            if (right < heapSize && comparator.compare(array[right], array[left]) > 0) {
+            if (right < heapSize && comparator.compare(array[right], array[largest]) > 0) {
                 largest = right;
             }
             if (largest == root) {

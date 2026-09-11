@@ -42,6 +42,10 @@ public class SuffixDataIndex {
         return this.suffixOffsets[index];
     }
 
+    public byte[] getTextBytes() {
+        return columnData.getAllBytes();
+    }
+
 
 
 }
