@@ -39,6 +39,11 @@ public class ByteArray {
         return this.size;
     }
 
+    public byte[] toArray() {
+        byte[] newArray = new byte[size];
+        System.arraycopy(data, 0, newArray, 0, size);
+        return newArray;
+    }
 
     private void checkSize(int newSize) {
         if (newSize > data.length) {
