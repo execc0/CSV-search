@@ -64,6 +64,10 @@ public class CsvParser {
         return columnCount;
     }
 
+    public void close() throws IOException {
+        bufferedReader.close();
+    }
+
     private String parseColumn(String line, int columnToParse) {
 
         int currentColumn = 0;

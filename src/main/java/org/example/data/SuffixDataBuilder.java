@@ -1,7 +1,8 @@
 package org.example.data;
 
 import org.example.collection.IntArray;
-
+import org.example.data.model.ColumnDataIndex;
+import org.example.data.model.SuffixDataIndex;
 
 
 public class SuffixDataBuilder {

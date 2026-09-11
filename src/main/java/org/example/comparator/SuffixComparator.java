@@ -1,6 +1,6 @@
 package org.example.comparator;
 
-import org.example.data.SuffixDataIndex;
+import org.example.data.model.SuffixDataIndex;
 import org.example.search.ArraySearch;
 
 public class SuffixComparator implements Comparator {
@@ -36,8 +36,37 @@ public class SuffixComparator implements Comparator {
             j++;
 
         }
-
         return Integer.compare(suffixEnd1 - suffixOffset1, suffixEnd2 - suffixOffset2);
+
+    }
+
+    public int comparePrefix(byte[] target, int suffixOffset) {
+
+        int suffixEnd1 = findSuffixEnd(suffixOffset);
+        int targetEnd = target.length;
+
+        int i = suffixOffset;
+        int j = 0;
+
+        while (i < suffixEnd1 && j < targetEnd) {
+
+            int byte1 = Byte.toUnsignedInt(suffixDataIndex.getTextByte(i));
+            int byte2 = Byte.toUnsignedInt(target[j]);
+
+            int compareResult = Integer.compare(byte2, byte1);
+
+            if (compareResult != 0) {
+                return compareResult;
+            }
+            i++;
+            j++;
+
+        }
+
+        if (j == targetEnd) {
+            return 0;
+        }
+        return 1;
 
     }
 

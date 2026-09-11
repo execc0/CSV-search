@@ -1,25 +1,17 @@
-package org.example.data;
+package org.example.data.model;
 
-
-public class ColumnDataIndex {
+public class DataIndex {
 
     private final byte[] textStorage;
-    private final int[] lineIds;
     private final int[] lineOffsets;
 
-
-    public ColumnDataIndex(byte[] textStorage, int[] lineIDs, int[] lineOffsets) {
+    public DataIndex(byte[] textStorage, int[] lineOffsets) {
         this.textStorage = textStorage;
-        this.lineIds = lineIDs;
         this.lineOffsets = lineOffsets;
     }
 
-    public int size() {
-        return lineIds.length;
-    }
-
-    public int getLineId(int entryIndex) {
-        return lineIds[entryIndex];
+    public byte[] getAllBytes() {
+        return this.textStorage;
     }
 
     public int getTextSize() {

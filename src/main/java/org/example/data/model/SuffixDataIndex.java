@@ -1,4 +1,4 @@
-package org.example.data;
+package org.example.data.model;
 
 public class SuffixDataIndex {
 
@@ -6,10 +6,8 @@ public class SuffixDataIndex {
     private final int[] suffixOffsets;
 
     public SuffixDataIndex(ColumnDataIndex columnData, int[] suffixOffsets) {
-
         this.columnData = columnData;
         this.suffixOffsets = suffixOffsets;
-
     }
 
     public byte getTextByte(int index) {
