@@ -18,7 +18,7 @@ public class ColumnDataIndex {
         return lineIds.length;
     }
 
-    public int getLineNumber(int entryIndex) {
+    public int getLineId(int entryIndex) {
         return lineIds[entryIndex];
     }
 
@@ -28,6 +28,10 @@ public class ColumnDataIndex {
 
     public int getOffset(int entryIndex) {
         return lineOffsets[entryIndex];
+    }
+
+    public int[] getLineOffsets() {
+        return lineOffsets;
     }
 
     public byte getByte(int index) {

@@ -12,5 +12,34 @@ public class SuffixDataIndex {
 
     }
 
+    public byte getTextByte(int index) {
+        return columnData.getByte(index);
+    }
+
+    public int[] getLineOffsets() {
+        return columnData.getLineOffsets();
+    }
+
+    public int getTextSize() {
+        return columnData.getTextSize();
+    }
+
+    public int getLineId(int entryIndex) {
+        return columnData.getLineId(entryIndex);
+    }
+
+    public int getLinesCount() {
+        return columnData.size();
+    }
+
+    public int getLineOffset(int index) {
+        return columnData.getOffset(index);
+    }
+
+    public int[] getSuffixOffsets() {
+        return suffixOffsets;
+    }
+
+
 
 }
