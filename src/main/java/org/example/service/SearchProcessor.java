@@ -8,6 +8,7 @@ import org.example.data.model.SuffixDataIndex;
 import org.example.search.SuffixSearcher;
 import org.example.sorter.HeapSorter;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class SearchProcessor {
@@ -15,11 +16,13 @@ public class SearchProcessor {
     private final SuffixSearcher suffixSearcher;
     private final HeapSorter heapSorter;
     private final SuffixDataIndex suffixData;
+    private final boolean[] seenStamps;
 
     public SearchProcessor(SuffixSearcher suffixSearcher, HeapSorter heapSorter, SuffixDataIndex suffixData) {
         this.suffixSearcher = suffixSearcher;
         this.heapSorter = heapSorter;
         this.suffixData = suffixData;
+        seenStamps = new boolean[suffixData.getLinesCount()];
     }
 
     public int[][] search(SearchDataIndex searchData, long[] times) {
@@ -79,17 +82,21 @@ public class SearchProcessor {
     private int[] deduplicate(int[] array) {
 
         if (array.length == 0) return array;
+        int uniqueCount = 0;
+        int[] uniqueEntries = new int[array.length];
 
-        heapSorter.sort(array, (x, y) -> Integer.compare(x, y));
-
-        int n = 1;
-        for (int i = 1; i < array.length; i++) {
-            if (array[i] != array[i - 1]) {
-                array[n] = array[i];
-                n = n + 1;
+        for (int i = 0; i<array.length; i++) {
+            if (!seenStamps[array[i]]) {
+                uniqueEntries[uniqueCount] = array[i];
+                uniqueCount++;
             }
+            seenStamps[array[i]] = true;
         }
-        return Arrays.copyOf(array, n);
+        for (int i = 0; i<uniqueCount; i++) {
+            seenStamps[uniqueEntries[i]] = false;
+        }
+
+        return Arrays.copyOfRange(uniqueEntries, 0, uniqueCount);
 
     }
 
