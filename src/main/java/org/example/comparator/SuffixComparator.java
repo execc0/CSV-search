@@ -19,8 +19,8 @@ public class SuffixComparator implements Comparator {
 
     public int compare(int suffixOffset1, int suffixOffset2) {
 
-        int suffixEnd1 = suffixSearcher.findSuffixEnd(suffixOffset1);
-        int suffixEnd2 = suffixSearcher.findSuffixEnd(suffixOffset2);
+        int suffixEnd1 = suffixSearcher.findSuffixEndByte(suffixOffset1);
+        int suffixEnd2 = suffixSearcher.findSuffixEndByte(suffixOffset2);
 
         int i = suffixOffset1;
         int j = suffixOffset2;

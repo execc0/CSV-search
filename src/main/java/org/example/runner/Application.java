@@ -1,6 +1,5 @@
 package org.example.runner;
 
-import org.example.console.CommandLineArgsParser;
 import org.example.console.CommandLineArguments;
 import org.example.data.SearchDataBuilder;
 import org.example.data.SearchIndexFactory;
@@ -21,35 +20,45 @@ public class Application {
     public void run() throws IOException {
 
         long initStartTime = System.nanoTime();
+        long initFinishTime;
+        long initTime;
+        long[] timestamps;
+        int[][] searchResults;
 
-        SearchDataBuilder searchDataBuilder;
+        SearchDataIndex searchData = buildSearchData();
+        SearchProcessor searchProcessor = buildSearchProcessor();
+
+        initFinishTime = System.nanoTime();
+        initTime = (initFinishTime - initStartTime) / 1_000_000;
+
+        timestamps = new long[searchData.getLinesCount()];
+        searchResults = searchProcessor.search(searchData, timestamps);
 
         try {
-            searchDataBuilder = new SearchDataBuilder(commandLineArgs.getPathToQueries());
-        } catch (IOException e) {
-            throw new RuntimeException("Error while opening a search queries file: " + e.getMessage());
-        }
-
-        SearchDataIndex searchData = searchDataBuilder.build();
-
-        SearchIndexFactory searchIndexFactory = new SearchIndexFactory();
-        SearchProcessor searchProcessor = searchIndexFactory.build(commandLineArgs.getPathToCsv(),
-                commandLineArgs.getPathToQueries(),
-                commandLineArgs.getColumnId());
-
-        long[] timestamps = new long[searchData.getLinesCount()];
-        long initFinishTime = System.nanoTime();
-
-        final int[][] searchResults = searchProcessor.search(searchData, timestamps);
-        long initTime = (initFinishTime - initStartTime) / 1_000_000;
-
-        JsonResultWriter jsonResultWriter = new JsonResultWriter(searchData);
-        try {
-            jsonResultWriter.writeJson(commandLineArgs.getPathToJson(), searchResults, initTime, timestamps);
+            JsonResultWriter.writeJson(searchData, commandLineArgs.getPathToJson(), searchResults, initTime, timestamps);
         } catch (IOException e) {
             throw new RuntimeException("Error while saving JSON: " + e.getMessage());
         }
 
     }
+
+    private SearchDataIndex buildSearchData() {
+        SearchDataBuilder searchDataBuilder;
+        try {
+            searchDataBuilder = new SearchDataBuilder(commandLineArgs.getPathToQueries());
+            return searchDataBuilder.build();
+        } catch (IOException e) {
+            throw new RuntimeException("Error while opening a search queries file: " + e.getMessage());
+
+        }
+    }
+
+    private SearchProcessor buildSearchProcessor() throws IOException {
+        SearchIndexFactory searchIndexFactory = new SearchIndexFactory();
+        return searchIndexFactory.build(commandLineArgs.getPathToCsv(),
+                commandLineArgs.getPathToQueries(),
+                commandLineArgs.getColumnId());
+    }
+
 
 }

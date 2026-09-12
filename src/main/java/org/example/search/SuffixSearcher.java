@@ -1,6 +1,5 @@
 package org.example.search;
 
-import org.example.collection.IntArray;
 import org.example.data.model.SuffixDataIndex;
 
 public class SuffixSearcher {
@@ -15,8 +14,8 @@ public class SuffixSearcher {
 
     public int[] searchMatchingSuffixOffsetIndexes(byte[] target) {
 
-        int lowerBound = lowerSuffixBound(target);
-        int upperBound = upperSuffixBound(target);
+        int lowerBound = lowerBoundSuffixOffsetIndex(target);
+        int upperBound = upperBoundSuffixOffsetIndex(target);
         int[] offsetIndexes = new int[upperBound-lowerBound];
 
         for (int i = lowerBound; i < upperBound; i++) {
@@ -40,17 +39,17 @@ public class SuffixSearcher {
 
     }
 
-    public int findSuffixEnd(int suffixOffset) {
-        int upperBound = arraySearch.upperBound(suffixDataIndex.getLineOffsets(), suffixOffset);
+    public int findSuffixEndByte(int suffixOffset) {
+        int upperBoundIndex = arraySearch.upperBound(suffixDataIndex.getLineOffsets(), suffixOffset);
 
-        if (upperBound == suffixDataIndex.getLinesCount()) {
+        if (upperBoundIndex == suffixDataIndex.getLinesCount()) {
             return suffixDataIndex.getTextSize();
         }
-        return suffixDataIndex.getLineOffset(upperBound);
+        return suffixDataIndex.getLineOffset(upperBoundIndex);
 
     }
 
-    private int lowerSuffixBound(byte[] target) {
+    private int lowerBoundSuffixOffsetIndex(byte[] target) {
         int left = 0;
         int right = suffixDataIndex.getSuffixOffsets().length;
 
@@ -65,11 +64,10 @@ public class SuffixSearcher {
             }
 
         }
-
         return left;
     }
 
-    private int upperSuffixBound(byte[] target) {
+    private int upperBoundSuffixOffsetIndex(byte[] target) {
         int left = 0;
         int right = suffixDataIndex.getSuffixOffsets().length;
 
@@ -89,7 +87,7 @@ public class SuffixSearcher {
 
     private int comparePrefix(byte[] target, int suffixOffset) {
 
-        int suffixEnd1 = findSuffixEnd(suffixOffset);
+        int suffixEnd1 = findSuffixEndByte(suffixOffset);
         int targetEnd = target.length;
 
         int i = suffixOffset;

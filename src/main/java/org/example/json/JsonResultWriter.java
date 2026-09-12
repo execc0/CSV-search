@@ -10,24 +10,18 @@ import java.util.Arrays;
 
 public class JsonResultWriter {
 
-    private final SearchDataIndex searchData;
-
-    public JsonResultWriter(SearchDataIndex searchData) {
-        this.searchData = searchData;
-    }
-
-    public void writeJson(Path path, int[][] resultIDs, long initTime, long[] timestamps) throws IOException {
 
 
-        String json = buildJson(resultIDs, initTime, timestamps);
+    public static void writeJson(SearchDataIndex searchData, Path path, int[][] resultIDs,
+                          long initTime, long[] timestamps) throws IOException {
 
+        String json = buildJson(searchData, resultIDs, initTime, timestamps);
         if (path.getParent() != null) Files.createDirectories(path.getParent());
         Files.write(path, json.getBytes(StandardCharsets.UTF_8));
 
-
     }
 
-    private String buildJson(int[][] resultIDs, long initTime, long[] timestamps) {
+    private static String buildJson(SearchDataIndex searchData, int[][] resultIDs, long initTime, long[] timestamps) {
 
         StringBuilder builder = new StringBuilder();
 
@@ -35,17 +29,10 @@ public class JsonResultWriter {
         for (int i = 0; i<searchData.getLinesCount(); i++) {
 
             int start = searchData.getLineOffset(i);
-            int end;
-            if (i+1 == searchData.getLinesCount()) {
-                end = searchData.getTextSize();
-            } else {
-                end = searchData.getLineOffset(i+1);
-            }
+            int end = findQueryEndByteIndex(i, searchData);
 
             String query = new String(Arrays.copyOfRange(searchData.getAllBytes(), start, end));
-
-            query = query.replace("\\", "\\\\");
-            query = query.replace("\"", "\\\"");
+            query = queryReplaceSpecials(query);
 
             builder.append("{\"search\": ").append("\"").append(query).append("\", ").append("\"result\": [");
 
@@ -61,10 +48,27 @@ public class JsonResultWriter {
                 builder.append(", ");
             }
         }
+
         builder.append("]}");
 
         return builder.toString();
 
+    }
+
+    private static int findQueryEndByteIndex(int queryIndex, SearchDataIndex searchData) {
+        int end;
+        if (queryIndex+1 == searchData.getLinesCount()) {
+            end = searchData.getTextSize();
+        } else {
+            end = searchData.getLineOffset(queryIndex+1);
+        }
+        return end;
+    }
+
+    private static String queryReplaceSpecials(String query) {
+        query = query.replace("\\", "\\\\");
+        query = query.replace("\"", "\\\"");
+        return query;
     }
 
 }
