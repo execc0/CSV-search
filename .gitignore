@@ -5,6 +5,7 @@ target/
 
 csv
 result
+*.jfr
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
