@@ -10,6 +10,10 @@ public class SuffixDataIndex {
         this.suffixOffsets = suffixOffsets;
     }
 
+    public boolean isAllNumbers() {
+        return columnData.isAllNumbers();
+    }
+
     public byte getTextByte(int index) {
         return columnData.getByte(index);
     }

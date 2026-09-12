@@ -1,4 +1,2 @@
-Alpha
-a
-Beta
-zzz
+0
+2

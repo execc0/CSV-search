@@ -1,0 +1,20 @@
+1,"Goroka Airport","Goroka","Papua New Guinea",GKA
+2,"Madang Airport","Madang","Papua New Guinea",MAG
+3,"Athens Intl, Airport","Athens","Greece",ATH
+4,"Baton Rouge Metro Airport","Baton Rouge","USA",BTR
+5,"boston municipal airport","Boston","USA",BBX
+6,"Îles-de-la-Madeleine Airport","Quebec","Canada",YGR
+7,"Îles Airport","Quebec","Canada",XYG
+8,"Zermatt Heliport","Zermatt","Switzerland",ZHP
+9,"antwerp international airport","Antwerp","Belgium",ANR
+10,"Name with ""quotes"" inside","Nowhere","Test",QQQ
+11,"Trailing comma, name","Somewhere","Test",TCM
+12,"Daniel K. Inouye International","Honolulu","USA",HNL
+13,"Madang Airport","Madang","Papua New Guinea",MAG2
+14,"Ålesund Airport","Ålesund","Norway",AES
+15,"Aalborg Airport","Aalborg","Denmark",AAL
+16,"aan de berg airport","Arnhem","Netherlands",ADB
+17,"Abo Airport","Abo","Finland",ABO
+18,"Zürich Airport","Zurich","Switzerland",ZRH
+19,"Adak Airport","Adak","USA",ADK
+20,"Single Column Only"

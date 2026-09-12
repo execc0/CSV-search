@@ -4,6 +4,7 @@ import org.example.collection.ByteArray;
 import org.example.collection.IntArray;
 import org.example.csv.CsvParser;
 import org.example.data.model.ColumnDataIndex;
+import org.example.pattern.NumberPatternChecker;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -21,10 +22,13 @@ public class ColumnDataBuilder {
         IntArray lineIDs = new IntArray();
         IntArray lineOffsets = new IntArray();
         ByteArray textStorage = new ByteArray();
+        boolean isAllNumbers = true;
 
         try {
             while (parser.nextValue() != -1) {
-                byte[] bytes = parser.getCurrentValue().getBytes(StandardCharsets.UTF_8);
+                String line = parser.getCurrentValue();
+                byte[] bytes = line.getBytes(StandardCharsets.UTF_8);
+                if (!NumberPatternChecker.isNumeric(line)) isAllNumbers = false;
                 int lineID = parser.getCurrentLineId();
                 int offset = textStorage.size();
                 for (byte b : bytes) {
@@ -39,7 +43,7 @@ public class ColumnDataBuilder {
             parser.close();
         }
 
-        return new ColumnDataIndex(textStorage.toArray(), lineIDs.toArray(), lineOffsets.toArray());
+        return new ColumnDataIndex(textStorage.toArray(), lineIDs.toArray(), lineOffsets.toArray(), isAllNumbers);
     }
 
 }

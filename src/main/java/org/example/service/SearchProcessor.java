@@ -1,6 +1,8 @@
 package org.example.service;
 
+import org.example.comparator.Comparator;
 import org.example.comparator.EntriesComparator;
+import org.example.comparator.NumbersComparator;
 import org.example.data.model.SearchDataIndex;
 import org.example.data.model.SuffixDataIndex;
 import org.example.search.SuffixSearcher;
@@ -24,6 +26,13 @@ public class SearchProcessor {
 
         byte[] searchBytes = searchData.getAllBytes();
         int[][] resultIdsArray = new int[searchData.getLinesCount()][];
+        boolean isAllNumbers = suffixData.isAllNumbers();
+        Comparator comparator;
+        if (isAllNumbers) {
+            comparator = new NumbersComparator(suffixSearcher, suffixData);
+        } else {
+            comparator = new EntriesComparator(suffixSearcher, suffixData);
+        }
 
         for (int i=0; i < searchData.getLinesCount(); i++) {
 
@@ -38,7 +47,7 @@ public class SearchProcessor {
             byte[] query = Arrays.copyOfRange(searchBytes, start, end);
 
             long searchStart = System.nanoTime();
-            resultIdsArray[i] = searchOne(query);
+            resultIdsArray[i] = searchOne(query, comparator);
             long searchEnd = System.nanoTime();
             times[i] = (searchEnd - searchStart) / 1_000_000;
 
@@ -48,11 +57,11 @@ public class SearchProcessor {
 
     }
 
-    private int[] searchOne(byte[] query) {
+    private int[] searchOne(byte[] query, Comparator comparator) {
         int[] suffixOffsets = suffixSearcher.searchMatchingSuffixOffsetIndexes(query);
         int[] entryIndexes  = suffixSearcher.searchEntryIndexes(suffixOffsets);
         entryIndexes = deduplicate(entryIndexes);
-        heapSorter.sort(entryIndexes, new EntriesComparator(suffixSearcher, suffixData));
+        heapSorter.sort(entryIndexes, comparator);
         return searchForEntryIDs(entryIndexes);
     }
 
