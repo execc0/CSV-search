@@ -17,25 +17,26 @@ public class SuffixSearcher {
 
         int lowerBound = lowerSuffixBound(target);
         int upperBound = upperSuffixBound(target);
-        IntArray offsetIndexes = new IntArray();
+        int[] offsetIndexes = new int[upperBound-lowerBound];
+
         for (int i = lowerBound; i < upperBound; i++) {
-            offsetIndexes.add(i);
+            offsetIndexes[i-lowerBound] = i;
         }
 
-        return offsetIndexes.toArray();
+        return offsetIndexes;
 
     }
 
     public int[] searchEntryIndexes(int[] suffixOffsetIndexes) {
 
-        IntArray entryIndexes = new IntArray();
+        int[] entryIndexes = new int[suffixOffsetIndexes.length];
 
-        for (int index: suffixOffsetIndexes) {
-            int floor = arraySearch.floor(suffixDataIndex.getLineOffsets(), suffixDataIndex.getSuffixOffset(index));
-            entryIndexes.add(floor);
+        for (int i = 0; i<suffixOffsetIndexes.length; i++) {
+            int floor = arraySearch.floor(suffixDataIndex.getLineOffsets(), suffixDataIndex.getSuffixOffset(suffixOffsetIndexes[i]));
+            entryIndexes[i] = floor;
         }
 
-        return entryIndexes.toArray();
+        return entryIndexes;
 
     }
 

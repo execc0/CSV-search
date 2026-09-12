@@ -18,8 +18,8 @@ public class NumbersComparator implements Comparator {
         int entryStart1 = suffixData.getLineOffset(entryIndex1);
         int entryStart2 = suffixData.getLineOffset(entryIndex2);
 
-        int entryEnd1 = suffixSearcher.findSuffixEnd(entryStart1);
-        int entryEnd2 = suffixSearcher.findSuffixEnd(entryStart2);
+        int entryEnd1 = findEntryEndByte(entryIndex1);
+        int entryEnd2 = findEntryEndByte(entryIndex2);
 
         boolean isNegative1 = (suffixData.getTextByte(entryStart1) == '-');
         boolean isNegative2 = (suffixData.getTextByte(entryStart2) == '-');
@@ -117,4 +117,15 @@ public class NumbersComparator implements Comparator {
         return len;
 
     }
+
+    private int findEntryEndByte(int entryIndex) {
+        int entryEnd;
+        if (entryIndex+1 < suffixData.getLinesCount()) {
+            entryEnd = suffixData.getLineOffset(entryIndex+1);
+        } else {
+            entryEnd = suffixData.getTextSize();
+        }
+        return entryEnd;
+    }
+
 }

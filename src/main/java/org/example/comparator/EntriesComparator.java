@@ -17,9 +17,8 @@ public class EntriesComparator implements Comparator {
 
         int i = suffixData.getLineOffset(entryIndex1);
         int j = suffixData.getLineOffset(entryIndex2);
-
-        int entryEnd1 = suffixSearcher.findSuffixEnd(i);
-        int entryEnd2 = suffixSearcher.findSuffixEnd(j);
+        int entryEnd1 = findEntryEndByte(entryIndex1);
+        int entryEnd2 = findEntryEndByte(entryIndex2);
 
         while (i < entryEnd1 && j < entryEnd2) {
 
@@ -36,10 +35,20 @@ public class EntriesComparator implements Comparator {
 
         }
 
-        int lengthCompare = Integer.compare(entryEnd1 - i, entryEnd2 - j);  // короткое раньше
+        int lengthCompare = Integer.compare(entryEnd1 - i, entryEnd2 - j);
         if (lengthCompare != 0) return lengthCompare;
         return Integer.compare(suffixData.getLineId(entryIndex1),
                 suffixData.getLineId(entryIndex2));
 
+    }
+
+    private int findEntryEndByte(int entryIndex) {
+        int entryEnd;
+        if (entryIndex+1 < suffixData.getLinesCount()) {
+            entryEnd = suffixData.getLineOffset(entryIndex+1);
+        } else {
+            entryEnd = suffixData.getTextSize();
+        }
+        return entryEnd;
     }
 }

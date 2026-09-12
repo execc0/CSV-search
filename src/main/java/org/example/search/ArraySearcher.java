@@ -12,8 +12,7 @@ public class ArraySearcher {
             mid = left+(right-left)/2;
             if (intArray[mid] > value) {
                 right = mid;
-            }
-            if (intArray[mid] <= value) {
+            } else {
                 left = mid + 1;
             }
 
