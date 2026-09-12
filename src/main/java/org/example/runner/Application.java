@@ -5,6 +5,7 @@ import org.example.console.CommandLineArguments;
 import org.example.data.SearchDataBuilder;
 import org.example.data.SearchIndexFactory;
 import org.example.data.model.SearchDataIndex;
+import org.example.json.JsonResultWriter;
 import org.example.service.SearchProcessor;
 
 import java.io.IOException;
@@ -36,24 +37,18 @@ public class Application {
                 commandLineArgs.getPathToQueries(),
                 commandLineArgs.getColumnId());
 
-        long[] times = new long[searchData.getLinesCount()];
+        long[] timestamps = new long[searchData.getLinesCount()];
         long initFinishTime = System.nanoTime();
 
-        final int[][] searchResults = searchProcessor.search(searchData, times);
+        final int[][] searchResults = searchProcessor.search(searchData, timestamps);
+        long initTime = (initFinishTime - initStartTime) / 1_000_000;
 
-
-        int j = 0;
-        for (int[] searchResult : searchResults) {
-            System.out.println("time: " + times[j]);
-            j++;
-            for (int i : searchResult) {
-                System.out.print(i + ", ");
-            }
-            if (searchResult.length > 0) {
-                System.out.println();
-            }
+        JsonResultWriter jsonResultWriter = new JsonResultWriter(searchData);
+        try {
+            jsonResultWriter.writeJson(commandLineArgs.getPathToJson(), searchResults, initTime, timestamps);
+        } catch (IOException e) {
+            throw new RuntimeException("Error while saving JSON: " + e.getMessage());
         }
-        System.out.print("Init time: " + ((initFinishTime - initStartTime) / 1_000_000) + "ms");
 
     }
 
