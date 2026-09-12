@@ -44,9 +44,8 @@ public class JsonResultWriter {
 
             String query = new String(Arrays.copyOfRange(searchData.getAllBytes(), start, end));
 
-            query = query.replace("\"", "\\\"");
             query = query.replace("\\", "\\\\");
-
+            query = query.replace("\"", "\\\"");
 
             builder.append("{\"search\": ").append("\"").append(query).append("\", ").append("\"result\": [");
 
