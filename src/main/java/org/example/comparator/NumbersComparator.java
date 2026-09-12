@@ -1,28 +1,27 @@
 package org.example.comparator;
 
+import org.example.data.model.ColumnDataIndex;
 import org.example.data.model.SuffixDataIndex;
 import org.example.search.SuffixSearcher;
 
 public class NumbersComparator implements Comparator {
 
-    private final SuffixSearcher suffixSearcher;
-    private final SuffixDataIndex suffixData;
+    private final ColumnDataIndex columnData;
 
-    public NumbersComparator(SuffixSearcher suffixSearcher, SuffixDataIndex suffixData) {
-        this.suffixSearcher = suffixSearcher;
-        this.suffixData = suffixData;
+    public NumbersComparator(ColumnDataIndex columnData) {
+        this.columnData = columnData;
     }
 
     public int compare(int entryIndex1, int entryIndex2) {
 
-        int entryStart1 = suffixData.getLineOffset(entryIndex1);
-        int entryStart2 = suffixData.getLineOffset(entryIndex2);
+        int entryStart1 = columnData.getLineOffset(entryIndex1);
+        int entryStart2 = columnData.getLineOffset(entryIndex2);
 
         int entryEnd1 = findEntryEndByte(entryIndex1);
         int entryEnd2 = findEntryEndByte(entryIndex2);
 
-        boolean isNegative1 = (suffixData.getTextByte(entryStart1) == '-');
-        boolean isNegative2 = (suffixData.getTextByte(entryStart2) == '-');
+        boolean isNegative1 = (columnData.getTextByte(entryStart1) == '-');
+        boolean isNegative2 = (columnData.getTextByte(entryStart2) == '-');
 
         if (isNegative1 != isNegative2) return isNegative1 ? -1 : 1;
 
@@ -36,7 +35,7 @@ public class NumbersComparator implements Comparator {
         }
 
         if (cmp == 0) {
-            return Integer.compare(suffixData.getLineId(entryIndex1), suffixData.getLineId(entryIndex2));
+            return Integer.compare(columnData.getLineId(entryIndex1), columnData.getLineId(entryIndex2));
         } else return cmp;
     }
 
@@ -46,8 +45,8 @@ public class NumbersComparator implements Comparator {
         int bytePtr2 = numStart2;
 
         // removing leading zeroes
-        while (bytePtr1<numEnd1 && suffixData.getTextByte(bytePtr1) == '0') bytePtr1++;
-        while (bytePtr2<numEnd2 && suffixData.getTextByte(bytePtr2) == '0') bytePtr2++;
+        while (bytePtr1<numEnd1 && columnData.getTextByte(bytePtr1) == '0') bytePtr1++;
+        while (bytePtr2<numEnd2 && columnData.getTextByte(bytePtr2) == '0') bytePtr2++;
 
         // check for the integer length
         int length1 = getIntegerPartLength(bytePtr1, numEnd1);
@@ -62,8 +61,8 @@ public class NumbersComparator implements Comparator {
         // compare the integer parts
         while (i < length1 && j < length2) {
 
-            int byte1 = Byte.toUnsignedInt(suffixData.getTextByte(bytePtr1 + i));
-            int byte2 = Byte.toUnsignedInt(suffixData.getTextByte(bytePtr2 + j));
+            int byte1 = Byte.toUnsignedInt(columnData.getTextByte(bytePtr1 + i));
+            int byte2 = Byte.toUnsignedInt(columnData.getTextByte(bytePtr2 + j));
 
             int compareResult = Integer.compare(byte1, byte2);
 
@@ -86,11 +85,11 @@ public class NumbersComparator implements Comparator {
 
             int byte1;
             if (bytePtr1 < numEnd1) {
-                byte1 = Byte.toUnsignedInt(suffixData.getTextByte(bytePtr1));
+                byte1 = Byte.toUnsignedInt(columnData.getTextByte(bytePtr1));
             } else byte1 = '0';
             int byte2;
             if (bytePtr2 < numEnd2) {
-                byte2 = Byte.toUnsignedInt(suffixData.getTextByte(bytePtr2));
+                byte2 = Byte.toUnsignedInt(columnData.getTextByte(bytePtr2));
             } else byte2 = '0';;
 
             int compareResult = Integer.compare(byte1, byte2);
@@ -109,7 +108,7 @@ public class NumbersComparator implements Comparator {
 
         int i = numStart;
         int len = 0;
-        while (i < numEnd && suffixData.getTextByte(i) != '.') {
+        while (i < numEnd && columnData.getTextByte(i) != '.') {
             i++;
             len++;
         }
@@ -120,10 +119,10 @@ public class NumbersComparator implements Comparator {
 
     private int findEntryEndByte(int entryIndex) {
         int entryEnd;
-        if (entryIndex+1 < suffixData.getLinesCount()) {
-            entryEnd = suffixData.getLineOffset(entryIndex+1);
+        if (entryIndex+1 < columnData.getLinesCount()) {
+            entryEnd = columnData.getLineOffset(entryIndex+1);
         } else {
-            entryEnd = suffixData.getTextSize();
+            entryEnd = columnData.getTextSize();
         }
         return entryEnd;
     }

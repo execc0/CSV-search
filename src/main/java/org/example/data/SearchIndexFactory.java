@@ -23,8 +23,9 @@ public class SearchIndexFactory {
         } catch (IOException e) {
             throw new RuntimeException("Error while opening a CSV file: " + e.getMessage());
         }
+        HeapSorter heapSorter = new HeapSorter();
 
-        ColumnDataBuilder columnDataBuilder = new ColumnDataBuilder(csvParser);
+        ColumnDataBuilder columnDataBuilder = new ColumnDataBuilder(csvParser, heapSorter);
         ColumnDataIndex columnData = columnDataBuilder.build();
         SuffixDataBuilder suffixDataBuilder = new SuffixDataBuilder();
         SuffixDataIndex suffixData = suffixDataBuilder.build(columnData);
@@ -32,7 +33,7 @@ public class SearchIndexFactory {
         ArraySearcher arraySearcher = new ArraySearcher();
         SuffixSearcher suffixSearcher = new SuffixSearcher(arraySearcher, suffixData);
 
-        HeapSorter heapSorter = new HeapSorter();
+
         heapSorter.sort(suffixData.getSuffixOffsets(), new SuffixComparator(suffixSearcher, arraySearcher, suffixData));
 
         return new SearchProcessor(suffixSearcher, heapSorter, suffixData);

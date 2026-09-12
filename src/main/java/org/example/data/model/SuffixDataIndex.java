@@ -10,12 +10,16 @@ public class SuffixDataIndex {
         this.suffixOffsets = suffixOffsets;
     }
 
+    public ColumnDataIndex getColumnData() {
+        return this.columnData;
+    }
+
     public boolean isAllNumbers() {
         return columnData.isAllNumbers();
     }
 
     public byte getTextByte(int index) {
-        return columnData.getByte(index);
+        return columnData.getTextByte(index);
     }
 
     public int[] getLineOffsets() {

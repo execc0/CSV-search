@@ -4,6 +4,7 @@ package org.example.data.model;
 public class ColumnDataIndex extends DataIndex {
 
     private final int[] lineIds;
+    private int[] queryRanks;
     private boolean isAllNumbers;
 
 
@@ -11,6 +12,18 @@ public class ColumnDataIndex extends DataIndex {
         super(textStorage, lineOffsets);
         this.lineIds = lineIDs;
         this.isAllNumbers = isAllNumbers;
+    }
+
+    public void setQueryRanks(int[] queryRanksArray) {
+        this.queryRanks = queryRanksArray;
+    }
+
+    public int getQueryRank(int entryIndex) {
+        return queryRanks[entryIndex];
+    }
+
+    public int[] getQueryRanks() {
+        return this.queryRanks;
     }
 
     public int size() {

@@ -30,7 +30,7 @@ public class DataIndex {
         return lineOffsets.length;
     }
 
-    public byte getByte(int index) {
+    public byte getTextByte(int index) {
         return textStorage[index];
     }
 
