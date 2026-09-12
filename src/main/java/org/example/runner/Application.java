@@ -2,7 +2,7 @@ package org.example.runner;
 
 import org.example.console.CommandLineArguments;
 import org.example.data.SearchDataBuilder;
-import org.example.data.SearchIndexFactory;
+import org.example.data.SearchProcessorFactory;
 import org.example.data.model.SearchDataIndex;
 import org.example.json.JsonResultWriter;
 import org.example.service.SearchProcessor;
@@ -28,10 +28,11 @@ public class Application {
         SearchDataIndex searchData = buildSearchData();
         SearchProcessor searchProcessor = buildSearchProcessor();
 
+        timestamps = new long[searchData.getLinesCount()];
+
         initFinishTime = System.nanoTime();
         initTime = (initFinishTime - initStartTime) / 1_000_000;
 
-        timestamps = new long[searchData.getLinesCount()];
         searchResults = searchProcessor.search(searchData, timestamps);
 
         try {
@@ -42,21 +43,14 @@ public class Application {
 
     }
 
-    private SearchDataIndex buildSearchData() {
-        SearchDataBuilder searchDataBuilder;
-        try {
-            searchDataBuilder = new SearchDataBuilder(commandLineArgs.getPathToQueries());
-            return searchDataBuilder.build();
-        } catch (IOException e) {
-            throw new RuntimeException("Error while opening a search queries file: " + e.getMessage());
-
-        }
+    private SearchDataIndex buildSearchData() throws IOException {
+        SearchDataBuilder searchDataBuilder = new SearchDataBuilder(commandLineArgs.getPathToQueries());
+        return searchDataBuilder.build();
     }
 
     private SearchProcessor buildSearchProcessor() throws IOException {
-        SearchIndexFactory searchIndexFactory = new SearchIndexFactory();
-        return searchIndexFactory.build(commandLineArgs.getPathToCsv(),
-                commandLineArgs.getPathToQueries(),
+        SearchProcessorFactory searchProcessorFactory = new SearchProcessorFactory();
+        return searchProcessorFactory.build(commandLineArgs.getPathToCsv(),
                 commandLineArgs.getColumnId());
     }
 

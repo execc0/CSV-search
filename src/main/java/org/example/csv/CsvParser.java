@@ -12,13 +12,16 @@ public class CsvParser {
     private final BufferedReader bufferedReader;
     private int currentLineNum = 0;
     private int currentLineId = 0;
-    private int columnCount;
     private String currentValue;
 
 
     public CsvParser(Path pathToFile, int searchColumnNumber) throws IOException {
         this.searchColumnNumber = searchColumnNumber;
-        this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
+        try {
+            this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException("Error while opening a CSV file: " + e.getMessage());
+        }
     }
 
     public int nextValue() throws IOException {
@@ -59,10 +62,6 @@ public class CsvParser {
 
     public int getCurrentLineId() {
         return currentLineId;
-    }
-
-    public int getColumnCount() {
-        return columnCount;
     }
 
     public void close() throws IOException {
@@ -114,27 +113,6 @@ public class CsvParser {
         return line.substring(previousCommaIndex + 1, endIndex);
 
 
-    }
-
-    private int countColumns(String line) {
-
-        int columnCount = 0;
-
-        if (!line.isBlank()) {
-            columnCount++;
-        }
-
-        int nextCommaIndex = line.indexOf(',');
-
-        while (nextCommaIndex >= 0) {
-            while (isQuoted(line, nextCommaIndex)) {
-                nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
-            }
-            nextCommaIndex = line.indexOf(',', nextCommaIndex+1);
-            columnCount++;
-        }
-
-        return columnCount;
     }
 
     private boolean isLineWellFormed(String line) {

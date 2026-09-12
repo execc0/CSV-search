@@ -1,15 +1,11 @@
 package org.example.service;
 
-import org.example.comparator.Comparator;
 import org.example.comparator.EntriesByRankComparator;
-import org.example.comparator.EntriesComparator;
-import org.example.comparator.NumbersComparator;
 import org.example.data.model.SearchDataIndex;
 import org.example.data.model.SuffixDataIndex;
 import org.example.search.SuffixSearcher;
 import org.example.sorter.HeapSorter;
 
-import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class SearchProcessor {

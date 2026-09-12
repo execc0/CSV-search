@@ -14,31 +14,25 @@ public class CommandLineArgsParser {
         try {
             for (int i = 0; i < args.length; i++) {
                 switch(args[i]) {
-
                     case "--data":
                         i++;
                         pathToCsv = Path.of(tryToParseArgument(args, i, args[i]));
                         break;
-
                     case "--input-file":
                         i++;
                         pathToQueries = Path.of(tryToParseArgument(args, i, args[i]));
                         break;
-
                     case "--output-file":
                         i++;
                         pathToJson = Path.of(tryToParseArgument(args, i, args[i]));
                         break;
-
                     case "--indexed-column-id":
                         i++;
                         columnId = Integer.parseInt(tryToParseArgument(args, i, args[i]));
                         break;
-
                     default:
                         throw new RuntimeException("Error: unknown argument: " + args[i]);
                 }
-
             }
         } catch (RuntimeException e) {
             throw new RuntimeException("Error while parsing arguments: " + e.getMessage());

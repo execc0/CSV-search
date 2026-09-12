@@ -13,16 +13,13 @@ import org.example.sorter.HeapSorter;
 import java.io.IOException;
 import java.nio.file.Path;
 
-public class SearchIndexFactory {
+public class SearchProcessorFactory {
 
-    public SearchProcessor build(Path pathToCsv, Path pathToQueries, int columnId) throws IOException {
+    public SearchProcessor build(Path pathToCsv, int columnId) throws IOException {
 
         CsvParser csvParser;
-        try {
-            csvParser = new CsvParser(pathToCsv, columnId);
-        } catch (IOException e) {
-            throw new RuntimeException("Error while opening a CSV file: " + e.getMessage());
-        }
+        csvParser = new CsvParser(pathToCsv, columnId);
+
         HeapSorter heapSorter = new HeapSorter();
 
         ColumnDataBuilder columnDataBuilder = new ColumnDataBuilder(csvParser, heapSorter);
@@ -32,7 +29,6 @@ public class SearchIndexFactory {
 
         ArraySearcher arraySearcher = new ArraySearcher();
         SuffixSearcher suffixSearcher = new SuffixSearcher(arraySearcher, suffixData);
-
 
         heapSorter.sort(suffixData.getSuffixOffsets(), new SuffixComparator(suffixSearcher, arraySearcher, suffixData));
 

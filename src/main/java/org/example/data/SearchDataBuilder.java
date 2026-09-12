@@ -14,8 +14,12 @@ public class SearchDataBuilder {
 
     private final BufferedReader bufferedReader;
 
-    public SearchDataBuilder(Path pathToFile) throws IOException {
-        this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
+    public SearchDataBuilder(Path pathToFile) {
+        try {
+            this.bufferedReader = Files.newBufferedReader(pathToFile, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException("Error while opening a search queries file: " + e.getMessage());
+        }
     }
 
     public SearchDataIndex build() throws IOException {
