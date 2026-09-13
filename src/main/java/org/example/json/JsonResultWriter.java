@@ -2,6 +2,7 @@ package org.example.json;
 
 import org.example.data.model.SearchDataIndex;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -17,7 +18,10 @@ public class JsonResultWriter {
 
         String json = buildJson(searchData, resultIDs, initTime, timestamps);
         if (path.getParent() != null) Files.createDirectories(path.getParent());
-        Files.write(path, json.getBytes(StandardCharsets.UTF_8));
+
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            writer.write(json);
+        }
 
     }
 
@@ -30,12 +34,10 @@ public class JsonResultWriter {
 
             int start = searchData.getLineOffset(i);
             int end = findQueryEndByteIndex(i, searchData);
-
             String query = new String(Arrays.copyOfRange(searchData.getAllBytes(), start, end));
             query = queryReplaceSpecials(query);
 
             builder.append("{\"search\": ").append("\"").append(query).append("\", ").append("\"result\": [");
-
             for (int j = 0; j < resultIDs[i].length; j++) {
                 builder.append(resultIDs[i][j]);
                 if (j+1 != resultIDs[i].length) {
